@@ -1,0 +1,96 @@
+:root{
+    --col-prim: rgb(0, 95, 204);
+    --col-sec: rgb(90, 158, 221);
+    --col-grey: rgb(187, 187, 187);
+    --col-lt-grey: rgb(228, 228, 228);
+    --col-txt-grey:rgb(78, 78, 78);
+}
+
+*{
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    transition: all ease-in-out 0.2s;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+body{
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+p{
+    font-size: 14px;
+    color: var(--col-txt-grey);
+}
+
+button{
+    border: 1px solid var(--col-prim);
+    background-color: var(--col-prim);
+    color: white;
+    border-radius: 0.5rem;
+    
+}
+
+button:hover{
+    border: 1px solid var(--col-sec);
+    background-color: var(--col-sec);
+}
+.sml-btn{
+    min-width: 50px;
+    padding: 5px;
+    max-height: min-content;
+}
+
+.lrg-btn{
+    min-width: 100px;
+    font-size: 14px;
+}
+.task-input-box{
+    display: flex;
+    gap: 10px;
+
+}
+
+.task-input-box input{
+    border: 2px solid var(--col-grey);
+    background-color: var(--col-lt-grey);
+    padding: 10px;
+    border-radius: 0.5rem;
+}
+
+
+
+.task-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: start;
+    flex-direction: row-reverse;
+}
+
+.task-item{
+    display: flex;
+    gap: 10px;
+    min-height: 100px;
+    max-width: 300px;
+    background-color: var(--col-lt-grey);
+    border: 1px solid var(--col-grey);
+    border-radius: 1rem;
+    padding: 1rem;
+    align-items: center;
+
+}
+
+@media  screen and (max-width:400px) {
+    .task-input-box{
+        justify-content: center;
+    }
+    .task-list{
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+}
