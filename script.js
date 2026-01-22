@@ -17,6 +17,7 @@ function taskAdd() {
 }
 function renderList() {
     taskList.innerHTML = ''
+    taskInput.value = ''
     taskArray.forEach((taskItem,taskIndex)=>{
         const taskElement = document.createElement('li')
         const checkBox = document.createElement('input')
@@ -45,10 +46,14 @@ function renderList() {
 }
 
 function deleteTask(taskElement) {
-    taskArray.splice(parseInt(taskElement.dataset.index),1)
-    storeItem()
-    taskElement.remove()
-    valideList()
+    taskElement.style.opacity = '0'
+    setTimeout(() => {
+        taskArray.splice(parseInt(taskElement.dataset.index),1)
+        storeItem()
+        taskElement.remove()
+        valideList()
+        
+    }, 500);
 }
 
 function valideList() {
