@@ -4,6 +4,7 @@
     --col-grey: rgb(187, 187, 187);
     --col-lt-grey: rgb(228, 228, 228);
     --col-txt-grey:rgb(78, 78, 78);
+    --col-highlight:rgb(163, 205, 230);
 }
 
 *{
@@ -24,6 +25,7 @@ body{
 p{
     font-size: 14px;
     color: var(--col-txt-grey);
+    text-wrap-mode: wrap;
 }
 
 button{
@@ -42,6 +44,7 @@ button:hover{
     min-width: 50px;
     padding: 5px;
     max-height: min-content;
+    justify-self: flex-end;
 }
 
 .lrg-btn{
@@ -61,7 +64,11 @@ button:hover{
     border-radius: 0.5rem;
 }
 
-
+.task-list-box{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
 .task-list{
     display: flex;
@@ -82,15 +89,31 @@ button:hover{
     border-radius: 1rem;
     padding: 1rem;
     align-items: center;
+    justify-content: space-between;
 
 }
 
-@media  screen and (max-width:400px) {
+.task-item.checked{
+    background-color: var(--col-highlight);
+}
+.task-item p.checked{
+    text-decoration: line-through;
+}
+
+.task-item p{
+    min-width: 0;
+    word-wrap: break-word;
+}
+
+@media  screen and (max-width:768px) {
     .task-input-box{
         justify-content: center;
     }
     .task-list{
         flex-direction: column-reverse;
         align-items: center;
+    }
+    .task-item{
+        width: 100vw;
     }
 }
